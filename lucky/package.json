@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@hyoga/uni-socket.io": "^3.0.4",
+    "crypto-js": "^4.1.1",
+    "dayjs": "^1.11.8",
+    "pinia": "^2.0.35"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "lucklynode",
+  "version": "1.0.0",
+  "description": "毕设聊天app",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon main.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "前端小迷糊",
+  "license": "ISC",
+  "dependencies": {
+    "@hapi/joi": "^17.1.0",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "canvas": "^2.11.2",
+    "connect-multiparty": "^2.2.0",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "express": "^4.18.2",
+    "express-jwt": "^5.3.3",
+    "fs": "^0.0.1-security",
+    "jsonwebtoken": "^8.5.1",
+    "md5": "^2.3.0",
+    "moment": "^2.29.4",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.3.0",
+    "node-media-server": "^2.6.2",
+    "qrcode": "^1.5.3",
+    "sequelize": "^6.31.1",
+    "socket.io": "^4.7.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "心语"
+  }
+}

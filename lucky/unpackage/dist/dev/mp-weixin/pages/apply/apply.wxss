@@ -1,0 +1,72 @@
+*.data-v-426a9ebe {
+  overflow-x: scroll !important;
+}
+.container.data-v-426a9ebe {
+  padding: 15rpx 20rpx 0;
+  font-family: STKaiti;
+}
+.container .none.data-v-426a9ebe {
+  color: gray;
+  margin-top: 30%;
+  text-align: center;
+}
+.container .none .plane.data-v-426a9ebe {
+  font-size: 220rpx;
+  color: gray;
+}
+.container .scroll .uni-swipe.data-v-426a9ebe {
+  display: block;
+  height: 100% !important;
+}
+.container .scroll .itemContent.data-v-426a9ebe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 10rpx 20rpx 5rpx;
+  font-size: 28rpx;
+}
+.container .scroll .itemContent .left.data-v-426a9ebe {
+  display: flex;
+  align-items: center;
+  height: 100rpx;
+}
+.container .scroll .itemContent .left .avatar.data-v-426a9ebe {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.container .scroll .itemContent .left .avatar .img.data-v-426a9ebe {
+  width: 100%;
+  height: 100%;
+}
+.container .scroll .itemContent .left .descript.data-v-426a9ebe {
+  height: 100%;
+  margin-left: 30rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.container .scroll .itemContent .left .descript .chat.data-v-426a9ebe {
+  width: 300rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.container .scroll .itemContent .right.data-v-426a9ebe {
+  display: flex;
+  color: #939393;
+}
+.container .scroll .itemContent .right text.data-v-426a9ebe {
+  display: block;
+  padding: 8rpx 20rpx;
+  border-radius: 10rpx;
+  color: #fff;
+}
+.container .scroll .itemContent .right text.data-v-426a9ebe:first-child {
+  background-color: #E93535;
+}
+.container .scroll .itemContent .right text.data-v-426a9ebe:last-child {
+  background-color: #3E6FAC;
+  margin-left: 20rpx;
+}

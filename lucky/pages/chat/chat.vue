@@ -215,8 +215,12 @@
 	} from "@/utils/ablilty.js"
 
 	import {
-		mainUrl
-	} from "@/utils/config.js"
+		connect,
+		getSocket,
+		on,
+		off,
+		once
+	} from '@/utils/socketManager.js';
 	import {
 		showMsg
 	} from "@/utils/Toast.js"
@@ -344,19 +348,18 @@
 					objs.message = base64;
 					// messages.value.push(objs)
 					if (chatType.value == 0) {
-
 						statusInfo.socket?.emit("getChatVoice", objs);
-						statusInfo.socket?.on("audio", data => {
+						once("audio", (data) => {
 							objs.message = data.message;
 							messages.value.push(objs)
-							console.log(data, 987);
+							scrollBottom()
 						})
 					} else {
-
 						statusInfo.socket?.emit("groupMsg", objs);
-						statusInfo.socket?.on("audio", data => {
+						once("audio", (data) => {
 							objs.message = data.message;
 							messages.value.push(objs)
+							scrollBottom()
 						})
 					}
 					scrollBottom()
@@ -368,20 +371,23 @@
 	})
 	// 离开群聊
 	onUnload(() => {
+		const socket = getSocket();
 		if (chatType.value == 1) {
-			statusInfo.socket.emit("leave", {
+			socket?.emit("leave", {
 				id: userInfo.id,
 				groupId: groupId.value
 			})
+			off('listToGroupMsg', handleListToGroupMsg);
 		} else {
-			statusInfo.socket.emit("leaveChatRoom", {
+			socket?.emit("leaveChatRoom", {
 				id: userInfo.id
 			})
+			off('msgList', handleMsgList);
+			off('msgNotice', handleMsgNotice);
 		}
-
 	})
 	// 触发下拉加载事件
-	function onSrcollTop(e) {
+	async function onSrcollTop(e) {
 		triggered.value = true;
 		refreshFlag.value = true;
 		let num = page.value * pageNum.value;
@@ -402,26 +408,52 @@
 		if (chatType.value == 0) {
 			getChatList(obj.value)
 		} else {
-			let obj = {
+			const result = await getGroupChatList({
 				groupId: groupId.value,
 				page: page.value,
 				pageNum: pageNum.value
+			});
+			total.value = result.total;
+			enrichGroupMessages(result.data);
+			if (messages.value.length == 0) {
+				messages.value = result.data;
+				triggered.value = false;
+				refreshFlag.value = false;
+			} else {
+				setTimeout(() => {
+					messages.value = result.data;
+					triggered.value = false;
+					refreshFlag.value = false;
+				}, 1000);
 			}
-			getGroupChatList(obj)
 		}
 	}
 
 	let groupUsers = ref([]); //群友列表
+	function enrichGroupMessages(chatList) {
+		chatList.forEach(item => {
+			groupUsers.value.forEach(val => {
+				if (item.fromUid == val.id) {
+					item.avatar = val.avatar;
+					item.remarked = val.remarked || val.nickname;
+				}
+			});
+		});
+	}
 	// 获取群聊信息列表
-	async function getGroupChatList(groupId) {
+	async function getGroupChatList({ groupId, page = 1, pageNum: num = pageNum.value }) {
 		let {
 			data: res
 		} = await request("/user/getGroupChats", "get", {
-			groupId
+			groupId,
+			page,
+			pageNum: num
 		})
-		// messages.value = res.data
-		return res.data
-		// console.log(res, 666666);
+		if (res.code != 200) {
+			showMsg("获取数据失败");
+			return { data: [], total: 0 };
+		}
+		return { data: res.data || [], total: res.total || 0 };
 	}
 	// 获取群友数据
 	const getGroupUsers = async (groupId) => {
@@ -438,89 +470,32 @@
 			return res.data
 		}
 	}
-	onLoad(async (option) => {
-		if (option.groupId) {
-			chatType.value = 1;
-			groupId.value = option.groupId
-			joinGroup(option.groupId);
-			let chatList = await getGroupChatList(option.groupId); //群聊信息
-			let userList = await getGroupUsers(option.groupId); //群友数据包括自己
-
-			chatList.forEach(item => {
-				userList.forEach(val => {
-					if (item.fromUid == val.id) {
-						if (val.remarked) {
-							item.avatar = val.avatar;
-							return item.remarked = val.remarked
-						} else {
-							item.avatar = val.avatar;
-							return item.remarked = val.nickname
-						}
-					}
-				})
-			})
-			messages.value = chatList;
-			// console.log(userList, 789);
-			console.log(chatList, 333);
-			objDate.value.title = `${option.groupName} ( ${userList.length} )`
-			obj.value.page = page.value;
-			obj.value.pageNum = pageNum.value
-			//监听群消息
-			statusInfo.socket.on('listToGroupMsg', data => {
-				// console.log(data, 111);
-				groupUsers.value.forEach(item => {
-					if (item.id == data.fromUid) {
-						data.avatar = item.avatar;
-						if (data.fromUid == userInfo.id) {
-							return data.remarked == item.nickname
-						} else {
-							return data.remarked == item.remarked
-						}
-
-					}
-				})
-
-				if (data.fromUid != userInfo.id) {
-					messages.value.push(data)
+	function handleListToGroupMsg(data) {
+		groupUsers.value.forEach(item => {
+			if (item.id == data.fromUid) {
+				data.avatar = item.avatar;
+				if (data.fromUid == userInfo.id) {
+					data.remarked = item.nickname
+				} else {
+					data.remarked = item.remarked
 				}
-				scrollBottom()
-			})
-			scrollBottom()
-		} else {
-			joinChat(option.id)
-			chatType.value = 0;
-			itemId.value = option.id; //toUserId
-			objDate.value.title = option.remarked;
-			obj.value.fromUid = userInfo.id
-			obj.value.toUid = option.id
-			obj.value.page = page.value;
-			obj.value.pageNum = pageNum.value
-			getChatList(obj.value);
-			statusInfo.socket.on('msgNotice', data => {
-				//判断消息是否展示在当前页面
-				if (data.toUid == userInfo.id && itemId.value == data.fromUid) {
-					data.avatar = statusInfo.avatar
-					messages.value.push(data)
-					scrollBottom()
-				}
-			})
+			}
+		})
+		if (data.fromUid != userInfo.id) {
+			messages.value.push(data)
 		}
-		getHeight();
-	})
-	// 判断是否显示发送
-	const sendFlag = computed(() => {
-		if (newMessage.value == '') {
-			return true
-		} else {
-			return false
-		}
-	})
-	// 获取聊天数据
-	function getChatList(obj) {
-		statusInfo.socket?.emit("getMsgList", obj);
+		scrollBottom()
 	}
-	// 接收服务器返回来的数据
-	statusInfo.socket?.on('msgList', (msgs) => {
+
+	function handleMsgNotice(data) {
+		if (data.toUid == userInfo.id && itemId.value == data.fromUid) {
+			data.avatar = statusInfo.avatar
+			messages.value.push(data)
+			scrollBottom()
+		}
+	}
+
+	function handleMsgList(msgs) {
 		if (msgs.total == 0) {
 			setTimeout(() => {
 				triggered.value = false;
@@ -547,8 +522,58 @@
 				refreshFlag.value = false;
 			}, 1000)
 		}
-	})
+	}
 
+	onLoad(async (option) => {
+		connect(userInfo.id);
+		if (option.groupId) {
+			chatType.value = 1;
+			groupId.value = option.groupId
+			joinGroup(option.groupId);
+			let userList = await getGroupUsers(option.groupId); //群友数据包括自己
+			const result = await getGroupChatList({
+				groupId: option.groupId,
+				page: 1,
+				pageNum: pageNum.value
+			});
+			total.value = result.total;
+			let chatList = result.data;
+			enrichGroupMessages(chatList);
+			messages.value = chatList;
+			// console.log(userList, 789);
+			console.log(chatList, 333);
+			objDate.value.title = `${option.groupName} ( ${userList.length} )`
+			obj.value.page = page.value;
+			obj.value.pageNum = pageNum.value
+			on('listToGroupMsg', handleListToGroupMsg);
+			scrollBottom()
+		} else {
+			joinChat(option.id)
+			chatType.value = 0;
+			itemId.value = option.id; //toUserId
+			objDate.value.title = option.remarked;
+			obj.value.fromUid = userInfo.id
+			obj.value.toUid = option.id
+			obj.value.page = page.value;
+			obj.value.pageNum = pageNum.value
+			on('msgList', handleMsgList);
+			on('msgNotice', handleMsgNotice);
+			getChatList(obj.value);
+		}
+		getHeight();
+	})
+	// 判断是否显示发送
+	const sendFlag = computed(() => {
+		if (newMessage.value == '') {
+			return true
+		} else {
+			return false
+		}
+	})
+	// 获取聊天数据
+	function getChatList(obj) {
+		statusInfo.socket?.emit("getMsgList", obj);
+	}
 
 	// 处理时间日期显示
 	function getTime(time, index) {
@@ -626,15 +651,9 @@
 			selectImg('camera')
 			// console.log("我是拍摄");
 		} else if (type == 3) {
-			// console.log("我是位置");
 			sendAddress()
-		} else if (type == 4) {
-			uni.navigateTo({
-				url: `/pages/videoCall/videoCall?fromId=${userInfo.id}&toUid=${itemId.value}&type=4`
-			})
-			// console.log("我是视频通话");
 		} else {
-			showMsg("功能尚未开发")
+			showMsg('此功能尚未开发')
 		}
 	}
 
@@ -940,7 +959,7 @@
 			id: userInfo.id,
 			friendId
 		}
-		statusInfo.socket.emit("joinChatRoom", data)
+		getSocket()?.emit("joinChatRoom", data)
 	}
 </script>
 

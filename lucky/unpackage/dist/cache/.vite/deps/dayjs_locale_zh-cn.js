@@ -1,13 +1,13 @@
 import {
   require_dayjs_min
-} from "./chunk-SZBW35QJ.js";
+} from "./chunk-Q3QRFS3M.js";
 import {
   __commonJS
 } from "./chunk-TDUMLE5V.js";
 
-// ../../../../uniapp毕设/lucky/node_modules/dayjs/locale/zh-cn.js
+// ../../../../../../Users/linwei/Desktop/Test/project/Chat_Lucky/lucky/node_modules/dayjs/locale/zh-cn.js
 var require_zh_cn = __commonJS({
-  "../../../../uniapp毕设/lucky/node_modules/dayjs/locale/zh-cn.js"(exports, module) {
+  "../../../../../../Users/linwei/Desktop/Test/project/Chat_Lucky/lucky/node_modules/dayjs/locale/zh-cn.js"(exports, module) {
     !function(e, _) {
       "object" == typeof exports && "undefined" != typeof module ? module.exports = _(require_dayjs_min()) : "function" == typeof define && define.amd ? define(["dayjs"], _) : (e = "undefined" != typeof globalThis ? globalThis : e || self).dayjs_locale_zh_cn = _(e.dayjs);
     }(exports, function(e) {

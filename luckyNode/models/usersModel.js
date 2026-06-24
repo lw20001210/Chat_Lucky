@@ -1,8 +1,8 @@
-const Sequelize = require("sequelize");
-const sequelize = require("../mysql/sequlize");
+const Sequelize = require('sequelize');
+const sequelize = require('../mysql/sequlize');
 
 const UsersModel = sequelize.define(
-  "users",
+  'users',
   {
     id: {
       type: Sequelize.INTEGER,
@@ -26,7 +26,7 @@ const UsersModel = sequelize.define(
     avatar: {
       type: Sequelize.STRING(100),
       allowNull: false,
-      defaultValue: "D:新的开始Vue3项目\travelssrcassetsimghome", // 这里自行替换为默认图片的路径
+      defaultValue: '',
     },
     sex: {
       type: Sequelize.TINYINT,
@@ -34,27 +34,27 @@ const UsersModel = sequelize.define(
     },
     email: {
       type: Sequelize.STRING(50),
-      defaultValue: "",
+      defaultValue: '',
     },
     phone: {
       type: Sequelize.STRING(50),
-      defaultValue: "",
+      defaultValue: '',
     },
     birthday: {
       type: Sequelize.STRING(100),
-      defaultValue: "",
+      defaultValue: '',
     },
     createTime: {
       type: Sequelize.STRING(100),
       allowNull: false,
-      defaultValue: Date.now(),
+      defaultValue: () => Date.now(),
     },
     signature: {
       type: Sequelize.STRING(100),
-      defaultValue: "别让自己在该奋斗的年纪选择安逸",
+      defaultValue: '别让自己在该奋斗的年纪选择安逸',
     },
   },
-  { timestamps: false } //这个它会自动生成两个时间字段，我不需要·，所以弄掉了
+  { timestamps: false }, //这个它会自动生成两个时间字段，我不需要·，所以弄掉了
 );
 
 module.exports = UsersModel;

@@ -2,9 +2,8 @@
   <view class="body" :style="{backgroundImage:`url(${codeImg})`,backgroundSize: 'cover'}">
     <view class="container">
       <Header :obj="headObj">
-      <!--  slot="right"这种用法已经被废弃 -->
-      <template #right >
-          <button @click="warning" style="border: 0; font-size: 30rpx; color: black; margin-left:-30rpx;" plain>分享</button>
+      <template #right>
+          <button @click="showNotDeveloped" style="border: 0; font-size: 30rpx; color: black; margin-left:-30rpx;" plain>分享</button>
       </template>
       </Header>
       <view class="qrcode">
@@ -58,9 +57,8 @@ import {
     id
   } = storeToRefs(userPower);
   let qrcode = ref()
-  function warning() {
-    // console.log(1);
-     showMsg('该功能尚未开发')
+  function showNotDeveloped() {
+    showMsg('此功能尚未开发')
   }
   onLoad(async () => {
     let {

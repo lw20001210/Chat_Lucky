@@ -10,7 +10,7 @@ import {
   removeLocal
 } from '@/utils/local.js'
 import request from "@/utils/request.js"
-import loginVue from '../../pages/login/login.vue';
+import { connect, disconnect } from '@/utils/socketManager.js';
 export const userStore = defineStore('user', {
   state: () => ({
     username: getLocal('username') ? getLocal('username') : '',
@@ -47,6 +47,8 @@ export const userStore = defineStore('user', {
         this.username = res.data;
         setLocal('username', res.data)
         setLocal('token', res.token)
+        await this.getUserInfo()
+        connect(this.id);
         uni.switchTab({
           url: '/pages/home/home'
         })
@@ -72,6 +74,7 @@ export const userStore = defineStore('user', {
       // console.log(res);
       if (res.code == '200') {
         showMsg(res.msg, 1500, 'loading');
+        disconnect();
         uni.reLaunch({
           url: '/pages/login/login'
         })

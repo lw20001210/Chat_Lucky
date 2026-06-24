@@ -28,7 +28,7 @@ const mySpacesModel = sequelize.define(
     createTime: {
       type: Sequelize.STRING(100),
       allowNull: false,
-      defaultValue: Date.now(),
+      defaultValue: () => Date.now(),
     },
   },
   { timestamps: false } //这个它会自动生成两个时间字段，我不需要·，所以弄掉了

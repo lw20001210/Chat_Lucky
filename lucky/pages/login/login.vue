@@ -14,7 +14,7 @@
        <input type="password"  v-model="userInfo.password" placeholder="请输入你的密码">
       </view>
     </view>
-    <text class="forget">忘记密码？</text>
+    <text class="forget" @click="showNotDeveloped">忘记密码？</text>
     <view class="ability">
       <button type="primary" @click="goHome">登录</button>
       <button plain @click="goRegister">注册</button>
@@ -23,13 +23,13 @@
       <text>第三方登录</text>
     </view>
     <view class="other_login_icon">
-      <view class="wx ">
+      <view class="wx" @click="showNotDeveloped">
         <image class="img" src="../../static/images/wx.png" mode=""></image>
       </view>
-      <view class="qq">
+      <view class="qq" @click="showNotDeveloped">
 		  <image class="img" src="../../static/images/QQ.png" mode=""></image>
       </view>
-      <view class="wb">
+      <view class="wb" @click="showNotDeveloped">
          <image class="img" src="../../static/images/wb.png" mode=""></image>
       </view>
     </view>
@@ -72,6 +72,9 @@
       ...userInfo,
       password: MD5(userInfo.password).toString()
     })
+  }
+  function showNotDeveloped() {
+    showMsg('此功能尚未开发')
   }
   // 退出登录到登录页或自动填充账号
 onLoad((option)=>{

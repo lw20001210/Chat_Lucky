@@ -59,7 +59,7 @@
 
 	</view>
 	<view class="operate">
-		<uv-button @click="warn" text="清空聊天记录" :customStyle="customStyle"></uv-button>
+		<uv-button @click="showNotDeveloped" text="清空聊天记录" :customStyle="customStyle"></uv-button>
 		<uv-button @click="removeGroup" text="解散群聊" :customStyle="customStyle"
 			v-if="groupLeaderId==userInfo.id"></uv-button>
 		<uv-button @click="exitGroup" text="退出群聊" :customStyle="customStyle" v-else></uv-button>
@@ -183,9 +183,9 @@
 			color: 'red'
 		}
 	})
-	// 警告信息
-	function warn() {
-		showMsg("此功能尚未开发!")
+
+	function showNotDeveloped() {
+		showMsg('此功能尚未开发')
 	}
 
 	function invite() {

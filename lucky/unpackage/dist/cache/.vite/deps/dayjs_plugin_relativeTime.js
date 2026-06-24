@@ -2,9 +2,9 @@ import {
   __commonJS
 } from "./chunk-TDUMLE5V.js";
 
-// ../../../../uniapp毕设/lucky/node_modules/dayjs/plugin/relativeTime.js
+// ../../../../../../Users/linwei/Desktop/Test/project/Chat_Lucky/lucky/node_modules/dayjs/plugin/relativeTime.js
 var require_relativeTime = __commonJS({
-  "../../../../uniapp毕设/lucky/node_modules/dayjs/plugin/relativeTime.js"(exports, module) {
+  "../../../../../../Users/linwei/Desktop/Test/project/Chat_Lucky/lucky/node_modules/dayjs/plugin/relativeTime.js"(exports, module) {
     !function(r, e) {
       "object" == typeof exports && "undefined" != typeof module ? module.exports = e() : "function" == typeof define && define.amd ? define(e) : (r = "undefined" != typeof globalThis ? globalThis : r || self).dayjs_plugin_relativeTime = e();
     }(exports, function() {

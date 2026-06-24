@@ -69,7 +69,6 @@
 		computed
 	} from 'vue'
 	import Header from "@/component/header.vue";
-	import loginVue from '../login/login.vue'
 	const userPower = new userStore();
 	import {
 		storeToRefs
@@ -92,7 +91,6 @@
 		leftFont: 'icon-zuojiantou',
 		title: '创建群聊',
 	})
-	let allUser = ref([])
 	const customStyle = computed(() => {
 		return {
 			height: "60rpx",
@@ -130,10 +128,6 @@
 	let count = ref();
 	let checkedIds = ref([]); //群主邀请好友的初始数据
 	onLoad(async (option) => {
-		let {
-			data: res
-		} = await request('/user/searchAllUser', 'get');
-		allUser.value = res.data;
 		let result = await getList();
 		// console.log(idList.value,222);
 		if (option?.url == "group") {
@@ -224,20 +218,21 @@
 			let result = await getList()
 			if (groupFlag.value) {
 				userList.value = result.filter(item => {
-					return item.username.includes(inputUser) && id.value != item.id
+					return (item.username.includes(inputUser) || (item.nickname && item.nickname.includes(inputUser))) && id.value != item.id
 				})
-				console.log(userList.value, 777);
 			} else {
-				// 所有用户
-				// let firstData = [...allUser.value, ...res.data];
-				let firstData = [...allUser.value, ...result];
-				// console.log(firstData, 1111);
+				const {
+					data: searchRes
+				} = await request('/user/searchAllUser', 'get', {
+					keyword: inputUser,
+					limit: 20,
+					offset: 0
+				});
+				let firstData = [...(searchRes.data || []), ...result];
 				let secondData = Array.from(firstData.reduce((map, obj) => map.set(obj.id, obj), new Map()).values());
-				// console.log(secondData, 2222);
-				userList.value = [...secondData].filter(item => {
-					return item.username.includes(inputUser)
+				userList.value = secondData.filter(item => {
+					return item.username.includes(inputUser) || (item.nickname && item.nickname.includes(inputUser))
 				})
-				console.log(userList.value, 444);
 			}
 			if (userList.value.length == 0) {
 				showMsg("暂无更多搜索结果", 2000, 'loading')

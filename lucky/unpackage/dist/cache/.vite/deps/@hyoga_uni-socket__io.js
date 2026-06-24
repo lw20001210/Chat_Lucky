@@ -2,9 +2,9 @@ import {
   __commonJS
 } from "./chunk-TDUMLE5V.js";
 
-// ../../../../uniapp毕设/lucky/node_modules/@hyoga/uni-socket.io/dist/uni-socket.io.js
+// ../../../../../../Users/linwei/Desktop/Test/project/Chat_Lucky/lucky/node_modules/@hyoga/uni-socket.io/dist/uni-socket.io.js
 var require_uni_socket_io = __commonJS({
-  "../../../../uniapp毕设/lucky/node_modules/@hyoga/uni-socket.io/dist/uni-socket.io.js"(exports, module) {
+  "../../../../../../Users/linwei/Desktop/Test/project/Chat_Lucky/lucky/node_modules/@hyoga/uni-socket.io/dist/uni-socket.io.js"(exports, module) {
     !function(t, e) {
       if ("object" == typeof exports && "object" == typeof module)
         module.exports = e();

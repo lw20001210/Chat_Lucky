@@ -1,0 +1,19 @@
+# Dependencies
+luckyNode/node_modules/
+lucky/node_modules/
+
+# Build output
+lucky/unpackage/
+
+# Environment
+.env
+luckyNode/.env
+lucky/.env
+
+# Archives
+luckyNode/luckyNode.tar
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

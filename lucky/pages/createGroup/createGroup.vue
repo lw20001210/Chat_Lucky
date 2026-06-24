@@ -7,7 +7,7 @@
 		</view>
 	</view>
 	<view class="divide"></view>
-	<view class="type" @click="warn">
+	<view class="type" @click="showNotDeveloped">
 		<view class="left">
 			群类型:	<text>暂无选择</text>
 		</view>
@@ -61,8 +61,8 @@
 		// console.log(e,"我是文本域");
 		// console.log(areaValue.value,44);
 	},1000)
-	function warn(){
-		showMsg("此功能尚未开发!")
+	function showNotDeveloped() {
+		showMsg('此功能尚未开发')
 	}
 	async function createGroup(){
 		let obj={

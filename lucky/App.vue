@@ -9,26 +9,21 @@
 		showMsg
 	} from '@/utils/Toast.js';
 	import request from "@/utils/request.js"
+	import { connect } from '@/utils/socketManager.js';
 	export default {
 		onLaunch: function(options) {
-			// if (getLocal('login')) {
-			//   console.log('防止手机上选择头像的时候触发下面代码直接进入到登录页');
-			// } else if (getLocal('edits')) {
-			//   console.log('防止更换手机头像的时候触发下面代码直接进入到登录页');
-			// } else if (getLocal('token')) {
 			if (getLocal('token')) {
 				const userPower = new userStore();
-				// 判断token是否过期
 				request('/user/userInfo', 'get', {
 						username: userPower.username
 					})
 					.then(response => {
 						const res = response.data;
-						// console.log(res);
-						// 处理返回的数据
 						if (res.code == '401') {
 							return showMsg(res.msg)
 						} else {
+							userPower.getData(res.data);
+							connect(userPower.id);
 							uni.switchTab({
 								url: '/pages/home/home'
 							})

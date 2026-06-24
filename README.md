@@ -1,92 +1,78 @@
-# **UniApp + Vue3 跨端开发：Node.js 全栈实现 H5/公众号/APP 多端聊天应用**
-## 项目介绍
-本项目基于 uni-app + vue3 + sequlize+ node.js+express + mysql + socket.io + pinia 开发，实现跨端多端兼容聊天应用，兼容h5、公众号、App。
+# UniApp + Vue3 跨端聊天应用（思环）
 
-## 项目运行后端
+基于 uni-app + Vue3 + Pinia + Node.js + Express + Sequelize + MySQL + Socket.IO 的跨端 IM 应用，支持 H5、公众号、App。
 
-1. 克隆项目到本地
+## 项目结构
 
-   ```tex
-   https://github.com/lw20001210/Chat_Lucky.git
-   ```
+| 目录 | 说明 |
+|------|------|
+| `lucky/` | uni-app 前端 |
+| `luckyNode/` | Node.js 后端 |
+| `static/` | README 截图 |
 
-2. 安装依赖
+## 后端运行
 
-   ```tex
-   cd luckyNode
-   npm install
-   ```
+1. 安装依赖
 
-3. 修改运行项目设置环境变量
+```bash
+cd luckyNode
+npm install
+```
 
-   ```js
-   luckyNode/config.js
-   
-   module.exports = {
-     Keys: "lw",  // 加密和解密 Token 的秘钥
-     times: "100h",  // token 的有效期
-     mainUrl: "localhost", //主机地址
-   }
-   
-   ```
+2. 配置环境变量
 
-4. 修改数据库设置
+复制 [`luckyNode/.env.example`](luckyNode/.env.example) 为 `luckyNode/.env`，按需修改：
 
-   ```js
-   luckyNode/mysql/sequlize
-   
-   const Sequelize = require("sequelize");
-   const sequelize = new Sequelize("数据库名", "用户名", "密码", {
-     host: "localhost", //主机地址
-     port:"3306", //端口号
-     dialect: "mysql", //数据库类型
-     logging: false, //是否打印日志
-   });
-   
-   module.exports = sequelize;
-   ```
+- `JWT_SECRET`：JWT 签名密钥（生产环境必填）
+- `MAIN_URL`：服务对外地址，如 `http://localhost:3000`
+- `DB_*`：MySQL 连接信息
+- `CORS_ORIGINS`：允许的前端来源，逗号分隔
+- `DB_SYNC`：是否启动时执行 `sequelize.sync()`，生产建议 `false`
 
-5. 运行项目
+3. 启动
 
-   ```js
-   nodemon main.js
-   ```
+```bash
+node main.js
+# 或
+npx nodemon main.js
+```
 
-## 项目运行前端
+默认监听 `3000` 端口。
 
-1. 克隆项目到本地
+## 前端运行
 
-   ```tex
-   https://github.com/lw20001210/Chat_Lucky.git
-   ```
+1. 安装依赖
 
-2. 安装依赖
+```bash
+cd lucky
+npm install
+```
 
-   ```tex
-   cd lucky
-   npm install
-   ```
+2. 配置 API 地址
 
-3. 修改运行项目设置环境变量
+复制 [`lucky/.env.example`](lucky/.env.example) 为 `lucky/.env`，设置：
 
-   ```tex
-   cd utils/config.js
-   export const mainUrl="localhost" //主机地址
-   ```
+```bash
+VITE_MAIN_URL=http://localhost:3000
+```
 
-4. 运行项目
+也可直接修改 [`lucky/utils/config.js`](lucky/utils/config.js) 中的 `mainUrl`。
 
-   ```tex
-   在HBuilderX编辑器点击运行，选择运行到指定浏览器
-   ```
+3. 使用 HBuilderX 运行到浏览器 / 模拟器 / 真机，或按 uni-app 文档执行对应平台命令。
 
-5. 打包成App
+## 安全说明
 
-   ```tex
-   在HBuilderX编辑器点击发行，选择云打包，云端证书打包
-   ```
+- 登录密码当前为「前端 MD5 + 后端 bcrypt」组合，升级哈希算法需做迁移策略。
+- Socket.IO 连接需携带 JWT（`auth.token`），服务端会校验用户身份。
+- 生产部署请务必修改默认 `JWT_SECRET` 与数据库密码。
 
-## 项目部分截图
+## 功能说明
+
+核心功能：注册/登录、好友、私聊/群聊、朋友圈、扫码加好友等。
+
+部分入口（如红包、转账、视频通话、第三方登录等）点击后会提示「此功能尚未开发」。
+
+## 截图
 
 <img src="./static/login.jpg" alt="登录" style="height: 500px;width:300px" />
 
@@ -100,11 +86,6 @@
 
 <img src="./static/apply.jpg" alt="好友申请" style="height: 500px;width:300px" />
 
-<img src="./static/privateChat.jpg" alt="私聊" style="height: 500px;width:300px" />
-
-<img src="./static/groupChat.jpg" alt="群聊" style="height: 500px;width:300px" />
-
 <img src="./static/privateSpace.jpg" alt="个人空间" style="height: 500px;width:300px" />
 
 <img src="./static/friendSpace.jpg" alt="朋友圈" style="height: 500px;width:300px" />
-
